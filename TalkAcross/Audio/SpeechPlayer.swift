@@ -20,6 +20,8 @@ final class SpeechPlayer: NSObject, AVSpeechSynthesizerDelegate {
             throw PlaybackIssue.voiceUnavailable
         }
 
+        stop()
+
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback, mode: .spokenAudio)
         try session.setActive(true)
