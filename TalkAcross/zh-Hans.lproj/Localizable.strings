@@ -1,3 +1,4 @@
+"app.name" = "随身口译";
 "language.chinese" = "中文";
 "language.chinese_input" = "中文语音";
 "language.mandarin" = "普通话";
@@ -25,6 +26,7 @@
 "translator.microphone_accessibility_hint" = "轻点两次开始或结束录音";
 "translator.swap_direction" = "切换方向";
 "translator.replay" = "重听";
+"translator.stop_playback" = "停止朗读";
 "translator.translating_accessibility" = "正在翻译";
 "translator.listening" = "正在听…";
 "settings.speech_engines" = "普通话和日语识别";
@@ -38,7 +40,6 @@
 "common.checking" = "正在检查";
 "common.done" = "完成";
 "settings.delete_model" = "删除模型";
-"settings.model" = "模型";
 "model.base.download_size" = "约 147 MB";
 "model.small.download_size" = "约 486 MB";
 "model.large_turbo.download_size" = "约 646 MB";

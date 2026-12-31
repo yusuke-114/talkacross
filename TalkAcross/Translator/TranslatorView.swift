@@ -66,7 +66,7 @@ struct TranslatorView: View {
                     microphoneControl
                 }
             }
-            .navigationTitle("TalkAcross")
+            .navigationTitle("app.name")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 #if DEBUG
@@ -257,9 +257,15 @@ struct TranslatorView: View {
                     .disabled(viewModel.isBusy)
                 } else if canReplay, !text.isEmpty {
                     Spacer()
-                    Button("translator.replay", systemImage: "speaker.wave.2", action: viewModel.replay)
-                        .labelStyle(.iconOnly)
-                        .disabled(viewModel.isBusy || showsTextInput)
+                    let speaking = viewModel.phase == .speaking
+                    let replayTitle: LocalizedStringKey = speaking ? "translator.stop_playback" : "translator.replay"
+                    Button(
+                        replayTitle,
+                        systemImage: speaking ? "stop.fill" : "speaker.wave.2",
+                        action: viewModel.replay
+                    )
+                    .labelStyle(.iconOnly)
+                    .disabled((viewModel.isBusy && !speaking) || showsTextInput)
                 }
             }
 

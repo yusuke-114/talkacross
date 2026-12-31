@@ -1,3 +1,4 @@
+"app.name" = "となりの通訳";
 "language.chinese" = "中国語";
 "language.chinese_input" = "中国語の音声入力";
 "language.mandarin" = "普通話";
@@ -25,6 +26,7 @@
 "translator.microphone_accessibility_hint" = "ダブルタップして録音を開始または終了";
 "translator.swap_direction" = "翻訳方向を切り替える";
 "translator.replay" = "もう一度聞く";
+"translator.stop_playback" = "読み上げを停止";
 "translator.translating_accessibility" = "翻訳中";
 "translator.listening" = "聞き取り中…";
 "settings.speech_engines" = "標準中国語と日本語の音声認識";
@@ -38,7 +40,6 @@
 "common.checking" = "確認中";
 "common.done" = "完了";
 "settings.delete_model" = "モデルを削除";
-"settings.model" = "モデル";
 "model.base.download_size" = "約147 MB";
 "model.small.download_size" = "約486 MB";
 "model.large_turbo.download_size" = "約646 MB";

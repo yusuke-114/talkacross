@@ -14,6 +14,7 @@ actor ShanghaineseModelStore {
     private let folder: URL
     private let tokenizerURL: URL?
     private var tokenizer: ShanghaineseTokenizer?
+    private var model: ShanghaineseMarian?
     private var isDownloading = false
     private let downloadProgress = DownloadProgress()
 
@@ -61,6 +62,8 @@ actor ShanghaineseModelStore {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try directory.setResourceValues(values)
+        model = nil
+        tokenizer = nil
         if FileManager.default.fileExists(atPath: localFile.path) {
             _ = try FileManager.default.replaceItemAt(localFile, withItemAt: temporaryFile)
         } else {
@@ -70,8 +73,9 @@ actor ShanghaineseModelStore {
 
     func remove() throws {
         guard status == .ready else { return }
-        try FileManager.default.removeItem(at: localFile)
+        model = nil
         tokenizer = nil
+        try FileManager.default.removeItem(at: localFile)
     }
 
     func normalize(_ text: String) throws -> String {
@@ -83,7 +87,8 @@ actor ShanghaineseModelStore {
         self.tokenizer = tokenizer
         let input = try tokenizer.encode(text)
         guard !input.isEmpty else { throw ShanghaineseNormalizationIssue.noConversion }
-        let model = try ShanghaineseMarian(contentsOf: localFile)
+        let model = try model ?? ShanghaineseMarian(contentsOf: localFile)
+        self.model = model
         let output = tokenizer.decode(try model.generate(from: input))
         guard output.unicodeScalars.contains(where: CharacterSet.alphanumerics.contains) else {
             throw ShanghaineseNormalizationIssue.noConversion

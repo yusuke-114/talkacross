@@ -185,6 +185,10 @@ final class TranslatorViewModel {
     }
 
     func replay() {
+        if phase == .speaking {
+            cancel()
+            return
+        }
         guard !isBusy, !translatedText.isEmpty else { return }
         playTranslation()
     }

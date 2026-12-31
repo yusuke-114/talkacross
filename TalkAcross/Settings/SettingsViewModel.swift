@@ -71,7 +71,8 @@ final class SettingsViewModel {
         do {
             try await shanghaineseModels.download()
         } catch {
-            shanghaineseMessage = String(localized: "error.shanghainese.download_failed")
+            shanghaineseMessage = (error as? ShanghaineseNormalizationIssue)?.errorDescription
+                ?? String(localized: "error.shanghainese.download_failed")
         }
         await refreshShanghaineseStatus()
     }
